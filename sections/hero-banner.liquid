@@ -1,11 +1,33 @@
-<div>
+<div class="hero-banner">
+  {% if condition %}
+    
+  {% endif %}
   {{ 'hero-apparel-1' | placeholder_svg_tag }}
 </div>
 
 {% schema %}
 {
   "name": "Hero-Banner",
-  "settings": [],
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Banner image"
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "heading text",
+      "default": "This is your heading"
+    }, 
+    {
+      "type": "textarea",
+      "id": "description_text",
+      "label": "description text",
+      "default": "This is your description text"
+    }
+  ],
   "presets": [
     {
       "name": "Hero-Banenr"
