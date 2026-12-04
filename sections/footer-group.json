@@ -8,13 +8,19 @@
  * ------------------------------------------------------------
  */
 {
-    "name": "Footer group",
-    "type": "footer",
+
+    "name" : "Footer group",
+    "type" : "footer",
     "sections": {
+
         "main": {
-            "type": "footer",
+            "type" : "footer",
             "settings": {}
         },
-        "order": [ "main" ]
-    }
+    },
+
+    "order": [
+        "main"
+    ]
+
 }

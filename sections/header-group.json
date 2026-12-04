@@ -11,17 +11,22 @@
     "name": "Header group",
     "type": "header",
     "sections": {
+
         "main": {
             "type": "header",
             "settings": {}
         },
+
         "announcment-bar": {
             "type": "announcement-bar",
             "settings": {}
         }
+
     },
+
     "order": [
         "announcment-bar",
         "main"
     ]
+
 }
