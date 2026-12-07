@@ -9,10 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "header",
-      "settings": {}
-    },
     "hero_banner_3mTchy": {
       "type": "hero-banner",
       "name": "Hero-Banenr",
@@ -25,7 +21,6 @@
     }
   },
   "order": [
-    "main",
     "hero_banner_3mTchy"
   ]
 }
