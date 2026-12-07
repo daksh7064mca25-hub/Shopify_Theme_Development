@@ -9,17 +9,23 @@
  */
 {
   "sections": {
-    "hero-banner": {
-      "type": "hero-banner",
-      "settings": {}
-    },
     "main": {
       "type": "header",
       "settings": {}
+    },
+    "hero_banner_3mTchy": {
+      "type": "hero-banner",
+      "name": "Hero-Banenr",
+      "settings": {
+        "banner": "shopify://shop_images/PersonalizedApologyWebsiteMockup.png",
+        "heading_text": "This is your heading",
+        "description_text": "This is your description text",
+        "full_width_section": true
+      }
     }
   },
   "order": [
-    "hero-banner",
-    "main"
+    "main",
+    "hero_banner_3mTchy"
   ]
 }

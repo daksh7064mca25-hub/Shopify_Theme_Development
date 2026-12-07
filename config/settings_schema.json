@@ -32,8 +32,8 @@
             },
             {
                 "type": "range",
-                "id": "page_padding_dekstop",
-                "label": "page padding dekstop",
+                "id": "page_padding_desktop",
+                "label": "page padding desktop",
                 "min": 0,
                 "max": 100,
                 "step": 2,
@@ -57,6 +57,6 @@
                 "label": "Heading font",
                 "default": "poppins_n7"
             }
-        ],
+        ]
     }
 ]

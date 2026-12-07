@@ -7,6 +7,7 @@
     <title>This is the beginning</title>
 
     {% render "theme-variables" %}
+    {{ "base.css" | asset_url | stylesheet_tag }}
     {{ content_for_header }}
     
 </head>
