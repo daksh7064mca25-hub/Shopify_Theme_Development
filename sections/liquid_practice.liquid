@@ -1,0 +1,68 @@
+<div class="liquid-practice">
+  <h2>{{ shop.name }}</h2>
+
+  {% if shop.name != blank %}
+    <p>Welcome to our online store!</p>
+  {% endif %}
+</div>
+
+{% comment %} Shopify Objects  {% endcomment %}
+<div class="shopifyobjects">
+  <h2>Store: {{ shop.name }}</h2>
+  <p>Cart items: {{ cart.item_count }}</p>
+</div>
+
+{% comment %} Variables and there assignment {% endcomment %}
+
+{% assign brand_name = 'ExpertoMemories' %}
+{% assign welcome_message = 'Create memories that last forever.' %}
+
+<div>
+  <h2>{{ brand_name }}</h2>
+  <p>{{ welcome_message }}</p>
+</div>
+
+{% comment %} Loops in the liquid language how it loops through the collections of the product and all {% endcomment %}
+{% for product in collection.products %}
+  <div class="product-card">
+    <h2>{{ product.title }}</h2>
+    <p>{{ product.price | money }}</p>
+  </div>
+{% endfor %}
+
+{% comment %} Using Shopify Filters using | pipe symbol {% endcomment %}
+{% assign brand_name = 'ExpertoMemories' %}
+<h2>{{ brand_name | upcase }}</h2>
+<p>{{ shop.name | downcase }}</p>
+<p>{{ product.title | default: 'Explore our gifts' }}</p>
+
+{% comment %} Unless keyword in the liquid language {% endcomment %}
+{% unless product.available %}
+  <button disabled>Currently unavailable</button>
+{% endunless %}
+
+
+{% comment %} Case statements in the liquid language  {% endcomment %}
+{% case product.type %}
+  {% when 'Photo Frame' %}
+    <p>Explore our photo frames!</p>
+  {% when 'Memory Book' %}
+    <p>Explore our memory books!</p>
+  {% when 'Gift Box' %}
+    <p>Explore our gift boxes!</p>
+  {% else %}
+    <p>Explore our gifts!</p>
+{% endcase %}
+
+{% comment %} Schema is used for the setting in the shopify theme editor {% endcomment %}
+{% schema %}
+{
+  "name": "Liquid Practice",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Liquid Practice"
+    }
+  ]
+}
+{% endschema %}
