@@ -41,7 +41,6 @@
   <button disabled>Currently unavailable</button>
 {% endunless %}
 
-
 {% comment %} Case statements in the liquid language  {% endcomment %}
 {% case product.type %}
   {% when 'Photo Frame' %}
@@ -53,6 +52,35 @@
   {% else %}
     <p>Explore our gifts!</p>
 {% endcase %}
+
+{% comment %} Increment and Decrement counter in the liquid  {% endcomment %}
+{% for product in collection.products %}
+  {% increment product_number %}
+  <p>{{ product_number }}. {{ product.title }}</p>
+{% endfor %}
+
+{% comment %} raw tag in which all the liquid language is shown as it is like in proper syntax not the output  {% endcomment %}
+{% raw %}
+  {% assign name = "daksh" %}
+   <h1>Name is {{ name }} </h1>
+{% endraw %}
+
+{% comment %} cycle is when you want to repeat the same output again and again like 1,2,3 then repeats 1,2,3,1,2  {% endcomment %}
+
+{% cycle 'red', 'blue' %}
+{% cycle 'red', 'blue' %}
+{% cycle 'red', 'blue' %}
+{% cycle 'red', 'blue' %}
+
+{% comment %} paginate divides the propducts and all in different pages so that it doesn't seem cluttered and messed up  {% endcomment %}
+{% paginate collection.products by 8 %}
+  {% for product in collection.products %}
+    <div class="product-card">
+      <h2>{{ product.title }}</h2>
+      <p>{{ product.price | money }}</p>
+    </div>
+  {% endfor %}
+{% endpaginate %}
 
 {% comment %} Schema is used for the setting in the shopify theme editor {% endcomment %}
 {% schema %}

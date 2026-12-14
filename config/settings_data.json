@@ -18,7 +18,7 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#898989",
+          "background": "#b5b5b5",
           "background_gradient": "",
           "text": "#121212",
           "button": "#121212",
@@ -29,7 +29,7 @@
       },
       "scheme-2": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#fffdfd",
           "background_gradient": "",
           "text": "#1b1b1b",
           "button": "#121212",

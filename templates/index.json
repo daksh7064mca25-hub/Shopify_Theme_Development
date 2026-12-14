@@ -13,13 +13,68 @@
       "type": "hero-banner",
       "name": "Hero-Banenr",
       "settings": {
-        "heading_text": "This is your heading",
+        "banner": "shopify://shop_images/PersonalizedApologyWebsiteMockup.png",
+        "heading_text": "Experto Visuals",
         "description_text": "This is your description text",
         "full_width_section": false
+      }
+    },
+    "richtext_HwWf4q": {
+      "type": "richtext",
+      "blocks": {
+        "caption_wcUUaU": {
+          "type": "caption",
+          "settings": {
+            "caption": "This is the caption coloumn"
+          }
+        },
+        "heading_nThXKF": {
+          "type": "heading",
+          "settings": {
+            "heading": "heading text goes here."
+          }
+        },
+        "sub_heading_dHd3t3": {
+          "type": "sub_heading",
+          "settings": {
+            "sub_heading": "sub-heading text goes here."
+          }
+        },
+        "description_hw8LDE": {
+          "type": "description",
+          "settings": {
+            "description": "<p>This is the description coloumn all the description written goes here.</p>"
+          }
+        },
+        "buttons_8w333P": {
+          "type": "buttons",
+          "settings": {
+            "primary_btn_text": "Shop now",
+            "secondary_btn_text": "Learn more",
+            "primary_btn_link": "shopify://collections/all",
+            "secondary_btn_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "caption_wcUUaU",
+        "heading_nThXKF",
+        "sub_heading_dHd3t3",
+        "description_hw8LDE",
+        "buttons_8w333P"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "section_bg": "",
+        "inner_bg": "",
+        "padding_top": 3,
+        "padding_bottom": 3,
+        "padding_inner": 3
       }
     }
   },
   "order": [
-    "hero_banner_RgATxw"
+    "hero_banner_RgATxw",
+    "richtext_HwWf4q"
   ]
 }
