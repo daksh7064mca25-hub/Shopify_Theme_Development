@@ -8,13 +8,13 @@
 <div class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}">
   <div class="hero-banner__image image-wrapper">
     {% if banner != blank %}
-      {{ banner | image_url: width: 1000 | image_tag }}
+      {{ banner | image_url: width: 2000 | image_tag: widths: '375, 750, 1100, 1500, 1780, 2000', sizes: '100vw' }}
 
     {% else %}
       {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {% endif %}
   </div>
-  <div class="hero-banner__text">
+  <div class="hero-banner__text page-width">
     <h2>{{ heading_text }}</h2>
     <p>{{ description_text }}</p>
   </div>
@@ -47,7 +47,7 @@
       "type": "checkbox",
       "id": "full_width_section",
       "label": "full width section",
-      "default": false
+      "default": true
     }
   ],
   "presets": [

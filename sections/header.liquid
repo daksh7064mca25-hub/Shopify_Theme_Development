@@ -141,34 +141,7 @@
       });
     }
 
-    const toogleButton = document.querySelector('.mobile-navigation__toggle');
-    const mobileNavigationPanel = document.querySelector('.mobile-navigation');
-    const mobileNavigationOverlay = document.querySelector('.mobile-navigation__overlay');
-
-    toogleButton.addEventListener('click', () => {
-      mobileNavigationPanel.classList.toggle('is-open');
-
-      mobileNavigationOverlay.classList.toggle('is-open');
-
-      const isOpen = mobileNavigationPanel.classList.contains("is-open");
-      toggleButton.setAttribute("aria-expanded", isOpen);
-    });
-
-
-    function closeMobileNavigationPanel(){
-    mobileNavigationPanel.classList.remove("is-open");
-    mobileNavigationOverlay.classList.remove("is-open");
-
-    toggleButton.setAttribute("aria-expanded", false);
-    }
-
-    mobileNavigationOverlay.addEventListener("click", closeMobileNavigationPanel);
-
-    docuent.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !mobileNavigationPanel.classList.contains("is-open")) return;
-    closeMobileNavigationPanel();
-    })
-
+  
   });
 </script>
 

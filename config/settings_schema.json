@@ -1,130 +1,148 @@
 [
-    {
-        "name": "Layout",
-        "settings": [
-            {
-                "type": "header",
-                "content": "page width"
-            },
-            {
-                "type": "range",
-                "id": "page_width",
-                "label": "page width",
-                "min": 1000,
-                "max": 2000,
-                "step": 40,
-                "unit": "px",
-                "default": 1000
-            },
-            {
-                "type": "header",
-                "content": "page padding"
-            },
-            {
-                "type": "range",
-                "id": "page_padding_mobile",
-                "label": "page padding mobile",
-                "min": 0,
-                "max": 50,
-                "step": 2,
-                "unit": "px",
-                "default": 16
-            },
-            {
-                "type": "range",
-                "id": "page_padding_desktop",
-                "label": "page padding desktop",
-                "min": 0,
-                "max": 100,
-                "step": 2,
-                "unit": "px",
-                "default": 80
-            }
-        ]
-    },
-    {
-        "name": "typography",
-        "settings": [
-            {
-                "type": "font_picker",
-                "id": "body_font",
-                "label": "Body font",
-                "default": "inter_n4"
-            },
-            {
-                "type": "font_picker",
-                "id": "heading_font",
-                "label": "Heading font",
-                "default": "poppins_n7"
-            }
-        ]
-    },
-    {
-        "name": "Colors",
-        "settings": [
-            {
-                "type": "color_scheme_group",
-                "id": "color_schemes",
-                "definition": [
-                    {
-                        "type": "color",
-                        "id": "background",
-                        "label": "Background",
-                        "default": "#FFFFFF"
-                    },
-                    {
-                        "type": "color_background",
-                        "id": "background_gradient",
-                        "label": "Background gradient",
-                        "info": "Optional. Overrides solid background when set."
-                    },
-                    {
-                        "type": "color",
-                        "id": "text",
-                        "label": "Text",
-                        "default": "#121212"
-                    },
-                    {
-                        "type": "color",
-                        "id": "button",
-                        "label": "Solid button background",
-                        "default": "#121212"
-                    },
-                    {
-                        "type": "color",
-                        "id": "button_label",
-                        "label": "Solid button label",
-                        "default": "#FFFFFF"
-                    },
-                    {
-                        "type": "color",
-                        "id": "secondary_button_label",
-                        "label": "Outline button",
-                        "default": "#121212"
-                    },
-                    {
-                        "type": "color",
-                        "id": "shadow",
-                        "label": "Shadow",
-                        "default": "#121212"
-                    }
-                ],
-                "role": {
-                    "text": "text",
-                    "background": {
-                        "solid": "background",
-                        "gradient": "background_gradient"
-                    },
-                    "links": "secondary_button_label",
-                    "icons": "text",
-                    "primary_button": "button",
-                    "on_primary_button": "button_label",
-                    "primary_button_border": "button",
-                    "secondary_button": "background",
-                    "on_secondary_button": "secondary_button_label",
-                    "secondary_button_border": "secondary_button_label"
-                }
-            }
-        ]
-    }
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Page width"
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 2000,
+        "step": 40,
+        "unit": "px",
+        "default": 1000
+      },
+      {
+        "type": "header",
+        "content": "Page padding"
+      },
+      {
+        "type": "range",
+        "id": "page_padding",
+        "label": "Page padding mobile",
+        "min": 0,
+        "max": 50,
+        "step": 2,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "page_padding_desktop",
+        "label": "Page padding deskotp",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "default": 80
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "poppins_n7"
+      }
+    ]
+  },
+  {
+    "name": "Color scheme",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#fff"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#000"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent",
+            "default": "#000"
+          },
+          {
+            "type": "header",
+            "content": "Button"
+          },
+          {
+            "type": "color",
+            "id": "button_bg",
+            "label": "Button background",
+            "default": "#000"
+          },
+          {
+            "type": "color",
+            "id": "button_text",
+            "label": "Button text",
+            "default": "#FFF"
+          },
+          {
+            "type": "color",
+            "id": "button_border",
+            "label": "Button border",
+            "default": "#000"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "links": "text",
+          "icons": "text",
+          "primary_button": "button_bg",
+          "on_primary_button": "button_text",
+          "primary_button_border": "button_border",
+          "secondary_button": "background",
+          "on_secondary_button": "button_bg",
+          "secondary_button_border": "button_border"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Global border radius",
+    "settings": [
+      {
+        "type": "range",
+        "id": "border_radius",
+        "label": "Border radius",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "default": 0
+      }
+    ]
+  }
 ]

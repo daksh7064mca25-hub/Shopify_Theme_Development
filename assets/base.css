@@ -73,6 +73,12 @@ textarea {
   font: inherit;
 }
 
+button { 
+  background-color: transparent;
+  border: 0;
+  text-align: center;
+}
+
 summary {
   list-style: none;
   cursor: pointer;
@@ -318,4 +324,22 @@ mobile-nav {
   justify-content: center;
   justify-items: center;
   gap: 1rem;
+}
+
+/* HERO BANNER */
+
+.hero-banner.page-width--full {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.hero-banner__image {
+  width: 100%;
+}
+
+.hero-banner__image img,
+.hero-banner__image svg {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }

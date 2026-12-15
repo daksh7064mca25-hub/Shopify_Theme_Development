@@ -1,29 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{ request.locale.iso_code }}">
-
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>This is the beginning</title>
 
-    {% render "theme-variables" %}
-    {{ "base.css" | asset_url | stylesheet_tag }}
+    {% render 'theme-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'scripts' %}
     {{ content_for_header }}
-    
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        {% sections "header-group" %}
+      {% sections 'header-group' %}
     </header>
 
-    <main> 
-        {{ content_for_layout }} 
+    <main>
+      {{ content_for_layout }}
     </main>
 
     <footer>
-        {% sections "footer-group" %}
+      {% sections 'footer-group' %}
     </footer>
-
-</body>
-
+  </body>
 </html>
