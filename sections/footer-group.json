@@ -8,19 +8,68 @@
  * ------------------------------------------------------------
  */
 {
-
-    "name" : "Footer group",
-    "type" : "footer",
-    "sections": {
-
-        "main": {
-            "type" : "footer",
-            "settings": {}
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "main": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer",
+            "show_menu": true
+          }
         },
-    },
-
-    "order": [
-        "main"
-    ]
-
+        "customer_care": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer Care",
+            "menu": "footer-shop-copy",
+            "show_menu": true
+          }
+        },
+        "company": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer-menu-copy",
+            "show_menu": true
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "customer_care",
+        "company"
+      ],
+      "settings": {
+        "logo_width": 140,
+        "brand_description": "<p>Thoughtfully curated products designed for everyday living and memorable gifting.</p>",
+        "background_color": "#f5f1ea",
+        "text_color": "#292824",
+        "secondary_text_color": "#706b63",
+        "border_color": "#d8d0c5",
+        "show_newsletter": true,
+        "newsletter_heading": "Stay in the know",
+        "newsletter_description": "Receive updates on new arrivals and curated collections.",
+        "show_social": true,
+        "social_instagram": "",
+        "social_facebook": "",
+        "social_tiktok": "",
+        "social_youtube": "",
+        "social_pinterest": "",
+        "social_twitter": "",
+        "show_payment_icons": true,
+        "padding_top_desktop": 64,
+        "padding_bottom_desktop": 32,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 24
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
 }

@@ -1,26 +1,10 @@
 {%- liquid
   assign menu = section.settings.menu
+  assign logo = section.settings.logo
+  assign logo_width = section.settings.logo_width
 -%}
-<div class="color-scheme color-{{ section.settings.color_scheme.id }} header py-2">
-  <div class="header__inner page-width flex-between">
-    <div class="language-selector">
-      {% form 'localization' %}
-        <select name="language_code">
-          {% for language in localization.available_languages %}
-            <option
-              value="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}
-                selected
-              {% endif %}
-            >
-              {{ language.endonym_name }}
-            </option>
-          {% endfor %}
-        </select>
-
-        <button type="submit">Change language</button>
-      {% endform %}
-    </div>
+<div class="color-scheme color-{{ section.settings.color_scheme.id }} header">
+  <div class="header__inner page-width">
     <nav class="primary-navigation small-hide" aria-label="Primary navigation">
       <ul class="menu flex-wrap">
         {% for link in menu.links %}
@@ -60,6 +44,57 @@
         {% endfor %}
       </ul>
     </nav>
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name | escape }}">
+      {% if logo != blank %}
+        {%- assign logo_width_2x = logo_width | times: 2 -%}
+        {{
+          logo
+          | image_url: width: logo_width_2x
+          | image_tag:
+            class: 'header__logo-image',
+            widths: '120, 180, 240, 320, 400',
+            width: logo_width,
+            alt: shop.name
+        }}
+      {% else %}
+        <span class="header__logo-text">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+
+    <div class="header__utilities">
+      <div class="language-selector">
+        {% form 'localization' %}
+          <select name="language_code" aria-label="Language" onchange="this.form.submit()">
+            {% for language in localization.available_languages %}
+              <option
+                value="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}
+                  selected
+                {% endif %}
+              >
+                {{ language.endonym_name }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endform %}
+      </div>
+
+      <a href="{{ routes.search_url }}" class="header__icon-link" aria-label="Search">
+        {% render 'icons', icon_name: 'search', icon_size: 20, icon_stroke: 1.6 %}
+      </a>
+
+      <a href="{{ routes.account_url }}" class="header__icon-link" aria-label="Account">
+        {% render 'icons', icon_name: 'user', icon_size: 20, icon_stroke: 1.6 %}
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="header__icon-link header__cart-link" aria-label="Cart">
+        {% render 'icons', icon_name: 'shopping-bag', icon_size: 20, icon_stroke: 1.6 %}
+        {% if cart.item_count > 0 %}
+          <span class="header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+
     <mobile-nav>
       <button
         type="button"
@@ -140,8 +175,6 @@
         if (!primaryNav.contains(e.target)) closeAllDropdowns();
       });
     }
-
-  
   });
 </script>
 
@@ -150,6 +183,21 @@
   "name": "Header",
   "tag": "section",
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
     {
       "type": "link_list",
       "id": "menu",

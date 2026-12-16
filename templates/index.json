@@ -13,9 +13,11 @@
       "type": "hero-banner",
       "name": "Hero-Banenr",
       "settings": {
-        "banner": "shopify://shop_images/PersonalizedApologyWebsiteMockup.png",
+        "banner": "shopify://shop_images/Premium_Essentials_Product_Showcase.png",
         "heading_text": "Experto Visuals",
         "description_text": "This is your description text",
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/all",
         "full_width_section": true
       }
     },

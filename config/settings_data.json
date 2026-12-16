@@ -12,8 +12,8 @@
     "page_width": 1240,
     "page_padding": 16,
     "page_padding_desktop": 80,
-    "body_font": "inter_n4",
-    "heading_font": "poppins_n5",
+    "body_font": "aleo_n7",
+    "heading_font": "serif",
     "border_radius": 34,
     "content_for_index": [],
     "color_schemes": {
@@ -52,10 +52,10 @@
       },
       "scheme-de8a6299-a2fd-41bc-80b5-001b67d8efd7": {
         "settings": {
-          "background": "#fff0df",
+          "background": "#E9E2D8",
           "background_gradient": "rgba(0,0,0,0)",
-          "text": "#382747",
-          "accent": "#603b70",
+          "text": "#000000",
+          "accent": "#000000",
           "button_bg": "#603b70",
           "button_text": "#ffffff",
           "button_border": "#603b70"

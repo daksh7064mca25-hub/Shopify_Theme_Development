@@ -14,14 +14,15 @@
     "announcment-bar": {
       "type": "announcement-bar",
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-de8a6299-a2fd-41bc-80b5-001b67d8efd7"
       }
     },
     "main": {
       "type": "header",
       "settings": {
+        "logo_width": 130,
         "menu": "main-menu",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     }
   },
