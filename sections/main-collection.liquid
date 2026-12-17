@@ -1,0 +1,250 @@
+{%- liquid
+  assign products_per_page = section.settings.products_per_page
+  assign columns_desktop = section.settings.columns_desktop
+  assign show_secondary_image = section.settings.show_secondary_image
+  assign enable_sorting = section.settings.enable_sorting
+  assign show_product_count = section.settings.show_product_count
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+
+  if collection.handle == 'all' and section.settings.shop_all_heading != blank
+    assign collection_heading = section.settings.shop_all_heading
+  else
+    assign collection_heading = collection.title
+  endif
+-%}
+
+<div
+  class="color-scheme color-{{ section.settings.color_scheme.id }} main-collection"
+  style="
+    --columns-desktop: {{ columns_desktop }};
+    --mc-pt: {{ section.settings.padding_top }}px;
+    --mc-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="main-collection__inner page-width">
+    <header class="main-collection__header">
+      <h1 class="main-collection__heading">{{ collection_heading | escape }}</h1>
+
+      {% if collection.description != blank %}
+        <div class="main-collection__description rte">
+          {{ collection.description }}
+        </div>
+      {% elsif section.settings.fallback_description != blank %}
+        <p class="main-collection__description">
+          {{ section.settings.fallback_description | escape }}
+        </p>
+      {% endif %}
+    </header>
+
+    {% if show_product_count or enable_sorting %}
+      <div class="main-collection__toolbar">
+        {% if show_product_count %}
+          <p class="main-collection__count" role="status">
+            {% if collection.products_count == 1 %}
+              1 product
+            {% else %}
+              {{ collection.products_count }} products
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if enable_sorting %}
+          <form method="get" action="{{ collection.url }}" class="main-collection__sort-form">
+            <label for="SortBy-{{ section.id }}" class="main-collection__sort-label">Sort by</label>
+            <div class="main-collection__select-wrap">
+              <select
+                id="SortBy-{{ section.id }}"
+                name="sort_by"
+                class="main-collection__sort-select"
+                aria-label="Sort products by"
+                onchange="this.form.submit()"
+              >
+                {% for option in collection.sort_options %}
+                  {% unless option.value == 'created-ascending' %}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {% endunless %}
+                {% endfor %}
+              </select>
+              <span class="main-collection__select-icon" aria-hidden="true">
+                {% render 'icons', icon_name: 'chevron-down', icon_size: 16, icon_stroke: 1.75 %}
+              </span>
+            </div>
+            <noscript>
+              <button type="submit" class="btn btn-outline main-collection__sort-submit">Sort</button>
+            </noscript>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% paginate collection.products by products_per_page %}
+      {% if collection.products.size > 0 %}
+        <ul class="main-collection__grid" role="list">
+          {% for product in collection.products %}
+            <li class="main-collection__item">
+              {% render 'product-card',
+                product: product,
+                show_secondary_image: show_secondary_image
+              %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" role="navigation" aria-label="Pagination">
+            <ul class="pagination__list">
+              {% if paginate.previous %}
+                <li>
+                  <a
+                    href="{{ paginate.previous.url }}"
+                    class="pagination__item pagination__item--arrow"
+                    aria-label="Previous page"
+                  >
+                    {% render 'icons', icon_name: 'chevron-left', icon_size: 18, icon_stroke: 1.75 %}
+                  </a>
+                </li>
+              {% endif %}
+
+              {% for part in paginate.parts %}
+                <li>
+                  {% if part.is_link %}
+                    <a
+                      href="{{ part.url }}"
+                      class="pagination__item"
+                      aria-label="Page {{ part.title }}"
+                    >
+                      {{ part.title }}
+                    </a>
+                  {% elsif part.title == paginate.current_page %}
+                    <span
+                      class="pagination__item pagination__item--current"
+                      aria-current="page"
+                      aria-label="Page {{ part.title }}"
+                    >
+                      {{ part.title }}
+                    </span>
+                  {% else %}
+                    <span class="pagination__item pagination__item--ellipsis">{{ part.title }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+
+              {% if paginate.next %}
+                <li>
+                  <a
+                    href="{{ paginate.next.url }}"
+                    class="pagination__item pagination__item--arrow"
+                    aria-label="Next page"
+                  >
+                    {% render 'icons', icon_name: 'chevron-right', icon_size: 18, icon_stroke: 1.75 %}
+                  </a>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="main-collection__empty">
+          <p class="main-collection__empty-text">No products found in this collection.</p>
+          <a href="{{ routes.root_url }}" class="btn btn-primary">Return to home</a>
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shop_all_heading",
+      "label": "Shop All heading",
+      "default": "Shop All",
+      "info": "Shown on the /collections/all page instead of the default 'Products' title."
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_description",
+      "label": "Default collection description",
+      "default": "Explore thoughtfully curated essentials and meaningful pieces crafted for everyday living.",
+      "info": "Displayed when a collection does not have its own description in Shopify Admin."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ]
+}
+{% endschema %}

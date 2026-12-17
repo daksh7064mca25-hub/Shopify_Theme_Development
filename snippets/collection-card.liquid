@@ -1,0 +1,78 @@
+{% comment %}
+  Renders a clickable collection card for a given Shopify collection object.
+
+  Accepts:
+  - collection: {Object} Shopify collection object (optional; renders placeholder when blank)
+  - show_description: {Boolean} Show collection description when available (optional, default: true)
+  - placeholder_index: {Number} 1-4 index for fallback placeholder SVG (optional)
+
+  Usage:
+  {% render 'collection-card', collection: block.settings.collection, show_description: true %}
+{% endcomment %}
+
+{%- liquid
+  assign show_desc = show_description | default: true, allow_false: true
+  assign card_image = blank
+  if collection != blank
+    assign card_image = collection.image
+    if card_image == blank and collection.products.first != blank
+      assign card_image = collection.products.first.featured_image
+    endif
+  endif
+-%}
+
+<article class="collection-card">
+  {% if collection != blank %}
+    <a
+      href="{{ collection.url }}"
+      class="collection-card__link"
+      aria-label="{{ collection.title | escape }}"
+    >
+      <div class="collection-card__media">
+        {% if card_image != blank %}
+          {{
+            card_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'collection-card__img',
+              widths: '240, 360, 540, 720, 900',
+              sizes: '(min-width: 75rem) 25vw, (min-width: 46.875em) 33vw, 50vw',
+              loading: 'lazy'
+          }}
+        {% else %}
+          {%- assign svg_index = placeholder_index | default: 1 -%}
+          {{ 'collection-' | append: svg_index | placeholder_svg_tag: 'collection-card__placeholder' }}
+        {% endif %}
+      </div>
+
+      <div class="collection-card__info">
+        <h3 class="collection-card__title">
+          {{ collection.title | escape }}
+        </h3>
+
+        {% if show_desc and collection.description != blank %}
+          <p class="collection-card__description">
+            {{ collection.description | strip_html | truncate: 110 }}
+          </p>
+        {% endif %}
+
+        <span class="collection-card__cta">
+          Explore Collection
+          {% render 'icons', icon_name: 'chevron-right', icon_size: 16, icon_stroke: 1.75, extra_class: 'collection-card__cta-icon' %}
+        </span>
+      </div>
+    </a>
+  {% elsif request.design_mode %}
+    <div class="collection-card__link">
+      <div class="collection-card__media">
+        {%- assign svg_index = placeholder_index | default: 1 -%}
+        {{ 'collection-' | append: svg_index | placeholder_svg_tag: 'collection-card__placeholder' }}
+      </div>
+
+      <div class="collection-card__info">
+        <h3 class="collection-card__title">Collection {{ placeholder_index | default: 1 }}</h3>
+        <p class="collection-card__description">Select an existing collection in the block settings.</p>
+      </div>
+    </div>
+  {% endif %}
+</article>

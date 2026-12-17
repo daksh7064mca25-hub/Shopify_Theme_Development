@@ -1,0 +1,130 @@
+{% comment %}
+  Renders a product card for a given product object.
+
+  Accepts:
+  - product: {Object} Shopify product object (required)
+  - show_secondary_image: {Boolean} Show second image on hover (optional, default: true)
+  - placeholder_index: {Number} 1-4 index for fallback placeholder SVG (optional)
+
+  Usage:
+  {% render 'product-card', product: product, show_secondary_image: true %}
+{% endcomment %}
+
+{%- liquid
+  assign show_secondary = show_secondary_image | default: true, allow_false: true
+  assign has_secondary_image = false
+  if show_secondary and product != blank and product.images.size > 1
+    assign has_secondary_image = true
+  endif
+
+  assign is_on_sale = false
+  if product != blank and product.compare_at_price > product.price
+    assign is_on_sale = true
+  endif
+-%}
+
+<article class="product-card">
+  <div class="product-card__media{% if has_secondary_image %} product-card__media--has-secondary{% endif %}">
+    <a
+      href="{{ product.url | default: '#' }}"
+      class="product-card__media-link"
+      aria-label="{{ product.title | default: 'Product' | escape }}"
+    >
+      {% if product != blank and product.featured_image != blank %}
+        {{
+          product.featured_image
+          | image_url: width: 900
+          | image_tag:
+            class: 'product-card__img product-card__img--primary',
+            widths: '240, 360, 540, 720, 900',
+            sizes: '(min-width: 75rem) 25vw, (min-width: 46.875em) 33vw, 50vw',
+            loading: 'lazy'
+        }}
+        {% if has_secondary_image %}
+          {{
+            product.images[1]
+            | image_url: width: 900
+            | image_tag:
+              class: 'product-card__img product-card__img--secondary',
+              widths: '240, 360, 540, 720, 900',
+              sizes: '(min-width: 75rem) 25vw, (min-width: 46.875em) 33vw, 50vw',
+              loading: 'lazy'
+          }}
+        {% endif %}
+      {% else %}
+        {%- assign svg_index = placeholder_index | default: 1 -%}
+        {{ 'product-' | append: svg_index | placeholder_svg_tag: 'product-card__placeholder' }}
+      {% endif %}
+    </a>
+
+    {% if product != blank %}
+      {% if product.available == false %}
+        <span class="product-card__badge product-card__badge--sold-out">
+          {{ 'products.product.sold_out' | t }}
+        </span>
+      {% elsif is_on_sale %}
+        <span class="product-card__badge product-card__badge--sale">Sale</span>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="product-card__info">
+    <h3 class="product-card__title">
+      <a href="{{ product.url | default: '#' }}" class="product-card__title-link">
+        {{ product.title | default: 'Example product title' | escape }}
+      </a>
+    </h3>
+
+    <div class="product-card__price">
+      {% if product != blank %}
+        {% if is_on_sale %}
+          <span class="product-card__price-current product-card__price-current--sale">
+            {% if product.price_varies %}
+              From {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+          <s class="product-card__price-compare">
+            {{ product.compare_at_price | money }}
+          </s>
+        {% else %}
+          <span class="product-card__price-current">
+            {% if product.price_varies %}
+              From {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+        {% endif %}
+      {% else %}
+        <span class="product-card__price-current">{{ 0 | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product != blank %}
+      <div class="product-card__actions">
+        {% if product.available == false %}
+          <button type="button" class="btn product-card__btn product-card__btn--sold-out" disabled>
+            {{ 'products.product.sold_out' | t }}
+          </button>
+        {% elsif product.has_only_default_variant %}
+          {% form 'product', product, class: 'product-card__form' %}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ product.selected_or_first_available_variant.id }}"
+            >
+            <button type="submit" name="add" class="btn btn-primary product-card__btn">
+              {{ 'products.product.add_to_cart' | t }}
+            </button>
+          {% endform %}
+        {% else %}
+          <a href="{{ product.url }}" class="btn btn-outline product-card__btn">
+            Select options
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

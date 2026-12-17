@@ -1,10 +1,6 @@
 {%- liquid
   assign full_width_section = section.settings.full_width_section
   assign banner = section.settings.banner
-  assign heading_text = section.settings.heading_text
-  assign description_text = section.settings.description_text
-  assign button_text = section.settings.button_text
-  assign button_link = section.settings.button_link
 -%}
 
 <div class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}">
@@ -24,21 +20,6 @@
       {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {% endif %}
   </div>
-  <div class="hero-banner__text page-width">
-    {% if heading_text != blank %}
-      <h2 class="hero-banner__heading">{{ heading_text }}</h2>
-    {% endif %}
-    {% if description_text != blank %}
-      <p class="hero-banner__description">{{ description_text }}</p>
-    {% endif %}
-    {% if button_text != blank and button_link != blank %}
-      <div class="hero-banner__actions">
-        <a href="{{ button_link }}" class="btn btn-primary hero-banner__btn">
-          {{- button_text -}}
-        </a>
-      </div>
-    {% endif %}
-  </div>
 </div>
 
 {% schema %}
@@ -50,30 +31,6 @@
       "type": "image_picker",
       "id": "banner",
       "label": "Banner image"
-    },
-    {
-      "type": "text",
-      "id": "heading_text",
-      "label": "heading text",
-      "default": "This is your heading"
-    },
-    {
-      "type": "textarea",
-      "id": "description_text",
-      "label": "description text",
-      "default": "This is your description text"
-    },
-
-    {
-      "type": "text",
-      "id": "button_text",
-      "label": "Button text",
-      "default": "Shop Now"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "Button link"
     },
     {
       "type": "checkbox",
